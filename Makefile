@@ -23,6 +23,12 @@ all:
 RHO2_OPS: $(OBJECTS) $(SRC) Makefile README 
 	$(CPP) $(CPPFLAGS) $(PARALLEL) $(OBJECTS)  -o RHO2_OPS
 
+# Serial (no MPI, OpenMP only) build of RHO2_OPS: use when MPI is missing or broken.  Usage: make serial
+serial:
+	$(Cln) $(OBJECTS)
+	$(MAKE) CPP=g++ RHO2_OPS
+	$(Cln) $(OBJECTS)
+
 %.o: %.cpp   
 	$(CPP) $(CPPFLAGS) $(PARALLEL) -c $*.cpp 
 
